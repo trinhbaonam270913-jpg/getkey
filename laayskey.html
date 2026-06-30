@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lấy Key - ja fat vip pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a, #2b2b2b);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: linear-gradient(145deg, #2b2b2b, #1a1a1a);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            border: 1px solid #404040;
+        }
+        h1 {
+            text-align: center;
+            color: #00ff88;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        .key-display {
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid #00ff88;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+        }
+        .key-text {
+            font-size: 36px;
+            font-weight: bold;
+            color: #00ff88;
+            letter-spacing: 4px;
+            font-family: 'Courier New', monospace;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid #00ff88;
+            color: #00ff88;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+        .copy-btn:hover {
+            background: rgba(0, 255, 136, 0.2);
+        }
+        .info-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .info-box p {
+            color: #ddd;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .info-box strong {
+            color: #00ff88;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+            margin: 10px 0;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #00cc77, #00aa66);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 204, 119, 0.3);
+        }
+        .btn-secondary {
+            background: linear-gradient(135deg, #4c4c4c, #3c3c3c);
+            color: white;
+        }
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(76, 76, 76, 0.3);
+        }
+        .btn-danger {
+            background: linear-gradient(135deg, #cc4444, #aa3333);
+            color: white;
+        }
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(204, 68, 68, 0.3);
+        }
+        .status {
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 15px 0;
+            display: none;
+        }
+        .status.show {
+            display: block;
+        }
+        .status.success {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid #00ff88;
+            color: #00ff88;
+        }
+        .status.error {
+            background: rgba(255, 68, 68, 0.1);
+            border: 1px solid #ff4444;
+            color: #ff4444;
+        }
+        .status.info {
+            background: rgba(255, 212, 59, 0.1);
+            border: 1px solid #ffd43b;
+            color: #ffd43b;
+        }
+        .footer {
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+        .timer {
+            text-align: center;
+            color: #ffd43b;
+            font-size: 14px;
+            margin: 10px 0;
+        }
+        .loader {
+            border: 4px solid #2b2b2b;
+            border-top: 4px solid #00ff88;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+            display: none;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔑 Lấy Key</h1>
+        <p class="subtitle">Nhấn nút bên dưới để tạo key mới</p>
+        
+        <div id="status" class="status"></div>
+        <div id="loader" class="loader"></div>
+        
+        <div id="keyContainer" style="display: none;">
+            <div class="key-display">
+                <span id="keyText" class="key-text">------</span>
+                <button class="copy-btn" onclick="copyKey()">📋 Copy</button>
+            </div>
+            <div class="info-box">
+                <p>⏰ Key có hiệu lực đến: <strong id="expiryTime">--</strong></p>
+                <p>💡 Lưu ý: Key chỉ sử dụng được <strong>1 lần</strong> trên <strong>1 máy</strong></p>
+            </div>
+            <a href="/" class="btn btn-secondary">🏠 Về trang chủ</a>
+            <button class="btn btn-primary" onclick="generateNewKey()">🔄 Tạo key khác</button>
+        </div>
+        
+        <button id="generateBtn" class="btn btn-primary" onclick="generateNewKey()">
+            🚀 Tạo Key Ngay
+        </button>
+        
+        <div class="footer">
+            <p>© 2026 ja fat vip pro | Version 1.3</p>
+        </div>
+    </div>
+    
+    <script>
+        let currentKey = '';
+        
+        function showStatus(message, type) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = 'status show ' + type;
+            setTimeout(() => {
+                status.className = 'status';
+            }, 10000);
+        }
+        
+        function showLoader(show) {
+            document.getElementById('loader').style.display = show ? 'block' : 'none';
+            document.getElementById('generateBtn').disabled = show;
+        }
+        
+        function generateNewKey() {
+            showLoader(true);
+            document.getElementById('keyContainer').style.display = 'none';
+            document.getElementById('generateBtn').style.display = 'block';
+            
+            fetch('/api/generate-key', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({})
+            })
+            .then(response => response.json())
+            .then(data => {
+                showLoader(false);
+                if (data.success) {
+                    currentKey = data.key;
+                    document.getElementById('keyText').textContent = currentKey;
+                    document.getElementById('expiryTime').textContent = data.expiry;
+                    document.getElementById('keyContainer').style.display = 'block';
+                    document.getElementById('generateBtn').style.display = 'none';
+                    showStatus('✅ Key được tạo thành công!', 'success');
+                } else {
+                    showStatus('❌ ' + data.error, 'error');
+                }
+            })
+            .catch(error => {
+                showLoader(false);
+                showStatus('❌ Lỗi kết nối server', 'error');
+            });
+        }
+        
+        function copyKey() {
+            if (currentKey) {
+                navigator.clipboard.writeText(currentKey).then(() => {
+                    showStatus('📋 Đã copy key vào clipboard!', 'success');
+                }).catch(() => {
+                    // Fallback
+                    const textArea = document.createElement('textarea');
+                    textArea.value = currentKey;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    showStatus('📋 Đã copy key vào clipboard!', 'success');
+                });
+            }
+        }
+        
+        // Tự động tạo key khi vào trang
+        window.onload = function() {
+            setTimeout(generateNewKey, 500);
+        };
+    </script>
+</body>
+</html>
